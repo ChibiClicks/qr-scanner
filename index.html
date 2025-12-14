@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Decoder & Validator - Scan and Verify QR Codes</title>
+    <meta name="description"
+        content="Upload and decode QR codes instantly. Verify URL safety with built-in security checks for HTTPS, URL shorteners, and suspicious patterns.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                    <rect x="5" y="5" width="3" height="3" fill="currentColor" />
+                    <rect x="16" y="16" width="3" height="3" fill="currentColor" />
+                </svg>
+                <h1>QR Decoder & Validator</h1>
+            </div>
+            <p class="tagline">Decode QR codes and verify URL safety instantly</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 15V3M12 3L8 7M12 3L16 7" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2 17L2 19C2 20.1046 2.89543 21 4 21L20 21C21.1046 21 22 20.1046 22 19V17"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <h2>Upload QR Code Image</h2>
+                    <p>Drop your QR code here or click to browse</p>
+                    <p class="file-types">Supports PNG, JPG, JPEG</p>
+                    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/jpg" hidden>
+                    <button class="btn-primary" id="browseBtn">Browse Files</button>
+                </div>
+            </div>
+
+            <div class="results-section hidden" id="resultsSection">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>Decoded Content</h2>
+                        <button class="btn-secondary" id="resetBtn">Scan Another</button>
+                    </div>
+
+                    <div class="decoded-content" id="decodedContent">
+                        <!-- Content will be inserted here -->
+                    </div>
+
+                    <div class="safety-analysis" id="safetyAnalysis">
+                        <!-- Safety analysis will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="preview-card">
+                    <h3>Uploaded Image</h3>
+                    <div class="image-preview">
+                        <img id="previewImage" alt="QR Code Preview">
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-section hidden" id="loadingSection">
+                <div class="spinner"></div>
+                <p>Decoding QR code...</p>
+            </div>
+
+            <div class="error-section hidden" id="errorSection">
+                <div class="error-card">
+                    <svg class="error-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="12" cy="16" r="1" fill="currentColor" />
+                    </svg>
+                    <h3>Unable to Decode QR Code</h3>
+                    <p id="errorMessage">Please ensure the image contains a valid QR code and try again.</p>
+                    <button class="btn-primary" id="retryBtn">Try Again</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p><strong>Privacy First:</strong> No data is stored or transmitted. All processing happens locally in your
+                browser.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8em; opacity: 0.8;">This tool provides basic safety checks and
+                does not guarantee link security.</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
